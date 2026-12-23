@@ -1,17 +1,8 @@
-" vundle required
 set nocompatible
-filetype off
 
-set rtp+=~/.vim/bundle/Vundle.vim
-call vundle#begin()
-
-Plugin 'VundleVim/Vundle.vim'
-Plugin 'altercation/vim-colors-solarized'
-Plugin 'bfrg/vim-cpp-modern'
-
-call vundle#end()
-
-filetype plugin indent on  " required!
+" Plugins are Git submodules in pack/plugins/start, which Vim loads by itself.
+" See :help packages, and README.md for adding and updating them.
+filetype plugin indent on
 syntax enable
 
 if has('unix')
@@ -24,10 +15,6 @@ endif
 
 " Sets how many lines of history VIM has to remember
 set history=500
-
-" Enable filetype plugins
-filetype plugin on
-filetype indent on
 
 " Set to auto read when a file is changed from the outside
 set autoread

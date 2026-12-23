@@ -6,7 +6,22 @@ Installation
 
 `cd .vim && git submodule update --init --recursive`
 
-In vim execute `:PluginInstall`
+Vim 8 or newer loads the plugins by itself, so there is no plugin manager to
+install.
+
+Plugins
+-------------------
+Plugins are Git submodules in `pack/plugins/start`. Run these from `~/.vim`:
+
+- Add: `git submodule add <url> pack/plugins/start/<name>`
+- Update all: `git submodule update --remote`
+- Remove: `git rm pack/plugins/start/<name>`
+
+Commit afterwards to record the change.
+
+If you're updating a machine that used the old Vundle setup, run
+`git submodule update --init` after pulling. You can then delete what's left in
+`bundle/`.
 
 Solarized Light and Dark
 ------------------------
