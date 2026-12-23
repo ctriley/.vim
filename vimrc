@@ -162,5 +162,6 @@ augroup END
 
 augroup javascript_indent
     autocmd!
-    autocmd FileType javascript setlocal ts=2 sts=2 sw=2 textwidth=79
+    autocmd FileType javascript,javascriptreact,typescript,typescriptreact
+        \ setlocal ts=2 sts=2 sw=2 textwidth=79
 augroup END
