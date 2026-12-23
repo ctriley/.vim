@@ -1,18 +1,8 @@
-" vundle required
 set nocompatible
-filetype off
 
-set rtp+=~/.vim/bundle/Vundle.vim
-call vundle#begin()
-
-Plugin 'VundleVim/Vundle.vim'
-Plugin 'gmarik/vundle'
-Plugin 'altercation/vim-colors-solarized'
-Plugin 'bfrg/vim-cpp-modern'
-
-call vundle#end()
-
-filetype plugin indent on  " required!
+" Plugins are Git submodules in pack/plugins/start, which Vim loads by itself.
+" See :help packages, and README.md for adding and updating them.
+filetype plugin indent on
 syntax enable
 
 if has('unix')
@@ -26,10 +16,6 @@ endif
 " Sets how many lines of history VIM has to remember
 set history=500
 
-" Enable filetype plugins
-filetype plugin on
-filetype indent on
-
 " Set to auto read when a file is changed from the outside
 set autoread
 
@@ -38,7 +24,6 @@ set so=7
 
 " Load the English menus once, before Solarized adds its own menu.
 if has('vim_starting')
-    let $LANG='en'
     set langmenu=en
     source $VIMRUNTIME/delmenu.vim
     source $VIMRUNTIME/menu.vim
@@ -117,9 +102,6 @@ set hlsearch
 " Makes search act like search in modern browsers
 set incsearch 
 
-" Don't redraw while executing macros (good performance config)
-set lazyredraw 
-
 " For regular expressions turn magic on
 set magic
 
@@ -129,7 +111,7 @@ set showmatch
 set mat=2
 
 " No annoying sound on errors
-set noerrorbells
+set belloff=all
 set novisualbell
 set t_vb=
 set tm=500
@@ -160,7 +142,6 @@ set lbr
 set tw=500
 
 set ai "Auto indent
-set si "Smart indent
 set wrap "Wrap lines
 
 " Always show the status line
@@ -179,7 +160,8 @@ augroup yaml_fix
     autocmd FileType yaml setlocal ts=2 sts=2 sw=2 expandtab indentkeys-=0# indentkeys-=<:>
 augroup END
 
-autocmd FileType javascript set sw=2
-autocmd FileType javascript set ts=2
-autocmd FileType javascript set sts=2
-autocmd FileType javascript set textwidth=79
+augroup javascript_indent
+    autocmd!
+    autocmd FileType javascript,javascriptreact,typescript,typescriptreact
+        \ setlocal ts=2 sts=2 sw=2 textwidth=79
+augroup END
