@@ -23,14 +23,6 @@ if has('unix')
     endif
 endif
 
-colorscheme solarized
-if has('gui_running')
-    set background=light
-else
-    set background=dark
-endif
-" end vundle / solarized part of vimrc
-"
 " Sets how many lines of history VIM has to remember
 set history=500
 
@@ -44,11 +36,50 @@ set autoread
 " Set 7 lines to the cursor - when moving vertically using j/k
 set so=7
 
-" Avoid garbled characters in Chinese language windows OS
-let $LANG='en' 
-set langmenu=en
-source $VIMRUNTIME/delmenu.vim
-source $VIMRUNTIME/menu.vim
+" Load the English menus once, before Solarized adds its own menu.
+if has('vim_starting')
+    let $LANG='en'
+    set langmenu=en
+    source $VIMRUNTIME/delmenu.vim
+    source $VIMRUNTIME/menu.vim
+endif
+
+" Vim uses the terminal's OSC 11 replies to update 'background' and reload
+" Solarized. Setting 'background' explicitly disables this detection.
+if !empty($TMUX) && has('termresponse') && empty(&t_RB)
+    let &t_RB = "\e]11;?\x07"
+endif
+
+if has('gui_running')
+    set background=light
+elseif !has('ttyin') || !has('ttyout') || !has('termresponse') || empty(&t_RB)
+    set background=dark
+elseif has('timers') && exists('*echoraw') && exists('v:termrbgresp')
+    function! s:RefreshBackground(...) abort
+        if mode() !=# 't' && get(g:, 'colors_name', '') ==# 'solarized'
+            call echoraw(&t_RB)
+        endif
+    endfunction
+
+    function! s:WatchBackground(timer) abort
+        " Keep dark mode on terminals that ignore Vim's startup query.
+        if empty(v:termrbgresp)
+            set background=dark
+            return
+        endif
+        let s:bg_timer = timer_start(15000, function('s:RefreshBackground'), {'repeat': -1})
+        augroup solarized_background
+            autocmd!
+            autocmd FocusGained,VimResume * call s:RefreshBackground()
+        augroup END
+    endfunction
+
+    if exists('s:bg_timer')
+        call timer_stop(s:bg_timer)
+    endif
+    let s:bg_timer = timer_start(2000, function('s:WatchBackground'))
+endif
+colorscheme solarized
 
 " Turn on the Wild menu
 set wildmenu
@@ -137,7 +168,9 @@ set laststatus=2
 
 
 " stuff Connor added
-highlight ColorColumn ctermbg=0 guibg=lightgrey
+if has('gui_running')
+    highlight ColorColumn guibg=lightgrey
+endif
 set colorcolumn=80
 set relativenumber
 
